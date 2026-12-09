@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 import FooterSection from "@/components/FooterSection";
 
 interface LegalSection {
@@ -23,9 +22,8 @@ const LegalLayout = ({ title, updated, intro, sections, children }: LegalLayoutP
         <div className="container mx-auto px-6 py-6 flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-[11px] font-body uppercase tracking-[0.3em] text-muted-foreground hover:text-foreground transition-colors"
+            className="link-line pb-1 text-[11px] font-body uppercase tracking-[0.3em] text-muted-foreground hover:text-foreground transition-colors"
           >
-            <ArrowLeft className="h-4 w-4" />
             На головну
           </Link>
           <span className="font-display-black text-sm uppercase tracking-wide">

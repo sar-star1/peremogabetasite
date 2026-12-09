@@ -18,13 +18,11 @@ const Index = () => {
         <HeroSection />
         <PhotoMarquee direction="right" speed={70} />
 
-        <CategoryTiles eyebrow={c("home.tiles.eyebrow")} heading={c("home.tiles.heading")} />
+        <CategoryTiles heading={c("home.tiles.heading")} />
 
         <PromoStrip
-          background="warm"
           imageAlt="Команда пекарні Перемога — серце ремісничої випічки в Києві"
           accent={0}
-          eyebrow={c("home.promo1.eyebrow")}
           title={c("home.promo1.title")}
           image={c("home.promo1.image")}
           description={<Paragraphs k="home.promo1.text" />}
@@ -33,10 +31,8 @@ const Index = () => {
         />
 
         <PromoStrip
-          background="background"
           reverse
           accent={1}
-          eyebrow={c("home.promo2.eyebrow")}
           title={c("home.promo2.title")}
           image={c("home.promo2.image")}
           imageAlt="Авторські торти, еклери та десерти пекарні Перемога"
@@ -46,10 +42,8 @@ const Index = () => {
         />
 
         <PromoStrip
-          background="linen"
           imageAlt="Поставки авторської випічки для кав'ярень та ресторанів Києва, Ірпеня, Бучі"
           accent={2}
-          eyebrow={c("home.promo3.eyebrow")}
           title={c("home.promo3.title")}
           image={c("home.promo3.image")}
           description={<Paragraphs k="home.promo3.text" />}
@@ -58,10 +52,8 @@ const Index = () => {
         />
 
         <PromoStrip
-          background="background"
           reverse
           accent={3}
-          eyebrow={c("home.promo4.eyebrow")}
           title={c("home.promo4.title")}
           image={c("home.promo4.image")}
           imageAlt="Стандартизована лінійка випічки пекарні Перемога"

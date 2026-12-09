@@ -17,7 +17,7 @@ const ADDRESS = {
   postalCode: "03182",
   addressCountry: "UA",
 };
-const GEO = { "@type": "GeoCoordinates", latitude: 50.40957, longitude: 30.3914 };
+export const GEO = { "@type": "GeoCoordinates", latitude: 50.40957, longitude: 30.3914 };
 const MAPS_URL = "https://maps.app.goo.gl/QyoiGuZsLpDQeFmB9";
 const B2B_PHONE = "+380969694485";
 const AREA_SERVED = ["Київ", "Ірпінь", "Буча", "Білогородка"].map((name) => ({ "@type": "City", name }));

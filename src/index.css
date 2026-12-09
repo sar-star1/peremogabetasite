@@ -147,19 +147,6 @@
     font-weight: 400;
     letter-spacing: -0.02em;
   }
-
-  .wheat-divider {
-    position: relative;
-  }
-
-  .wheat-divider::after {
-    content: "";
-    display: block;
-    height: 1px;
-    width: 64px;
-    margin: 1.5rem auto 0;
-    background: hsl(var(--foreground));
-  }
 }
 
 /* Product image background (reversible — set BLEND_IMAGES to false in MenuSection.tsx to disable) */
@@ -174,4 +161,26 @@
 @keyframes marquee-right {
   from { transform: translateX(-50%); }
   to   { transform: translateX(0); }
+}
+
+/* Text link with an underline that withdraws on hover and redraws on leave. */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+}
+.link-line:hover {
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="marquee-"] { animation: none !important; }
+  .link-line { transition: none; }
+}
+.group:hover .link-line {
+  background-position: 100% 100%;
+  background-size: 0% 1px;
 }

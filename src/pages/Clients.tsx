@@ -1,9 +1,7 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
-import WheatDivider from "@/components/WheatDivider";
+import { EASE, RiseText } from "@/components/motion";
 import MenuSection from "@/components/MenuSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import FAQSection from "@/components/FAQSection";
@@ -27,29 +25,16 @@ const Clients = () => {
           />
           <div className="absolute inset-0 bg-background/85 backdrop-blur-[2px]" />
           <div className="container mx-auto px-6 relative z-10">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-12 font-light"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              На головну
-            </Link>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 1, ease: EASE }}
               className="max-w-3xl mx-auto text-center"
             >
-              <span className="font-body text-xs uppercase tracking-[0.3em] text-muted-foreground font-light">
-                АВТОРСЬКІ ВИРОБИ
-              </span>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-light text-foreground mt-4 mb-6 tracking-wide">
-                МЕНЮ 
-              </h1>
+              <RiseText as="h1" onLoad delay={0.2} text="Меню" className="uppercase font-display text-4xl md:text-5xl lg:text-6xl font-light text-foreground mb-6 tracking-wide" />
               <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
                 Оберіть улюблену випічку, дізнайтесь години роботи та як нас знайти у Києві.
               </p>
-              <WheatDivider className="mt-10" />
             </motion.div>
           </div>
         </section>
@@ -60,26 +45,22 @@ const Clients = () => {
         <ContactSection />
 
         <CategoryTiles
-          eyebrow="Дивіться також"
           heading="Інші напрямки пекарні"
           tiles={[
             {
               to: "/b2b",
-              eyebrow: "ДЛЯ ПАРТНЕРСТВА",
-              title: "HORECA (B2B) ",
+              title: "HORECA (B2B)",
               image: b2bSupreme,
               alt: "HoReCa (B2B) співпраця для закладів Києва",
             },
             {
               to: "/standard-line",
-              eyebrow: "МАСОВИЙ РИНОК",
-              title: "СТАНДАРТИЗОВАНА ЛІНІЙКА ",
+              title: "СТАНДАРТИЗОВАНА ЛІНІЙКА",
               image: charityBread,
               alt: "Стандартизована лінійка пекарні Перемога",
             },
             {
               to: "/",
-              eyebrow: "Головна",
               title: "На головну",
               image: breadSliced,
               alt: "Повернутись на головну сторінку",

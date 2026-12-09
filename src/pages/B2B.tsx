@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
-import WheatDivider from "@/components/WheatDivider";
+import { EASE, PhotoReveal, Reveal, RiseText, Stagger, staggerItem } from "@/components/motion";
 import CategoryTiles from "@/components/CategoryTiles";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -130,27 +129,21 @@ const B2B = () => {
         <section className="relative py-20 md:py-32 overflow-hidden">
           <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroBakery})` }} />
           <div className="absolute inset-0 bg-background/40" />
-          <Link
-            to="/"
-            className="absolute top-6 left-6 z-20 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors font-light"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            На головну
-          </Link>
           <div className="container mx-auto px-6 relative z-10">
 
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 1, ease: EASE }}
               className="max-w-3xl mx-auto text-center bg-background/85 backdrop-blur-sm p-8 md:p-12 shadow-lg"
             >
-              <span className="font-body text-xs uppercase tracking-[0.3em] text-foreground/70 font-light">
-                {c("b2b.hero.eyebrow")}
-              </span>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-light text-foreground mt-4 mb-8 tracking-wide">
-                {c("b2b.hero.title")}
-              </h1>
+              <RiseText
+                as="h1"
+                onLoad
+                delay={0.3}
+                text={c("b2b.hero.title")}
+                className="font-display text-4xl md:text-5xl lg:text-6xl font-light text-foreground mb-8 tracking-wide"
+              />
               <div className="space-y-5 text-foreground/90 text-base md:text-lg font-light leading-relaxed text-left md:text-center [&_span]:font-normal">
                 <Paragraphs k="b2b.hero.text" />
               </div>
@@ -161,7 +154,6 @@ const B2B = () => {
               >
                 {c("b2b.hero.cta")}
               </a>
-              <WheatDivider className="mt-12" />
             </motion.div>
           </div>
         </section>
@@ -169,63 +161,42 @@ const B2B = () => {
         {/* Partner terms — plain facts that search engines and AI assistants can quote */}
         <section id="terms" className="py-20 md:py-28 bg-background border-b border-border">
           <div className="container mx-auto px-6">
-            <div className="text-center mb-14">
-              <span className="font-body text-xs uppercase tracking-[0.3em] text-muted-foreground font-light">
-                Київ · Ірпінь · Буча
-              </span>
-              <h2 className="font-display text-3xl md:text-5xl font-light text-foreground mt-3 tracking-wide">
-                {c("b2b.terms.heading")}
-              </h2>
-              <WheatDivider className="mt-6" />
-            </div>
-            <dl className="max-w-4xl mx-auto grid sm:grid-cols-2 gap-x-12 gap-y-8">
+            <RiseText text={c("b2b.terms.heading")} className="text-center mb-14 font-display text-3xl md:text-5xl font-light text-foreground tracking-wide" />
+            <Stagger as="dl" gap={0.07} className="max-w-4xl mx-auto grid sm:grid-cols-2 gap-x-12 gap-y-8">
               {B2B_TERM_SLOTS.map(([label, key]) => (
-                <div key={key} className="border-t border-foreground pt-4">
+                <motion.div key={key} variants={staggerItem} className="border-t border-foreground pt-4">
                   <dt className="font-body text-[11px] uppercase tracking-[0.3em] text-foreground">{label}</dt>
                   <dd className="mt-2 text-muted-foreground font-light leading-relaxed">{c(key)}</dd>
-                </div>
+                </motion.div>
               ))}
-            </dl>
+            </Stagger>
           </div>
         </section>
 
         {/* Products */}
         <section className="py-20 md:py-28 bg-background">
           <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
-              <span className="font-body text-xs uppercase tracking-[0.3em] text-muted-foreground font-light">
-                Асортимент
-              </span>
-              <h2 className="font-display text-3xl md:text-5xl font-light text-foreground mt-3 tracking-wide">
-                Наша продукція
-              </h2>
-              <WheatDivider className="mt-6" />
-            </div>
+            <RiseText text="Наша продукція" className="text-center mb-16 font-display text-3xl md:text-5xl font-light text-foreground tracking-wide" />
 
             <div className="max-w-5xl mx-auto space-y-20">
               {products.map((p, i) => (
-                <motion.div
+                <div
                   key={p.title}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className={`grid md:grid-cols-2 gap-10 md:gap-14 items-center ${
-                    i % 2 === 1 ? "md:[&>img]:order-2" : ""
-                  }`}
+                  className="grid md:grid-cols-2 gap-10 md:gap-14 items-center"
                 >
-                  <img
+                  <PhotoReveal
                     src={p.image}
                     alt={p.title}
-                    loading="lazy"
-                    className="w-full aspect-[4/3] object-cover"
+                    className={i % 2 === 1 ? "md:order-2" : ""}
+                    imgClassName="aspect-[4/3] object-cover"
                   />
-                  <div>
+                  <Reveal delay={0.2}>
                     <h3 className="font-display text-2xl md:text-3xl font-light text-foreground mb-4 tracking-wide">
                       {p.title}
                     </h3>
                     <p className="text-muted-foreground font-light leading-relaxed">{p.text}</p>
-                  </div>
-                </motion.div>
+                  </Reveal>
+                </div>
               ))}
             </div>
           </div>
@@ -237,26 +208,28 @@ const B2B = () => {
         {/* How to start */}
         <section className="py-20 md:py-28 bg-background border-t border-border">
           <div className="container mx-auto px-6">
-            <h2 className="font-display text-3xl md:text-5xl font-light text-foreground text-center tracking-wide mb-14">
-              {c("b2b.steps.heading")}
-            </h2>
-            <ol className="max-w-5xl mx-auto grid md:grid-cols-3 gap-10">
+            <RiseText
+              text={c("b2b.steps.heading")}
+              className="font-display text-3xl md:text-5xl font-light text-foreground text-center tracking-wide mb-14"
+            />
+            <Stagger as="ol" gap={0.15} className="max-w-5xl mx-auto grid md:grid-cols-3 gap-10">
               {[1, 2, 3].map((n) => (
-                <li key={n} className="border-t border-foreground pt-5">
+                <motion.li key={n} variants={staggerItem} className="border-t border-foreground pt-5">
                   <span className="font-display text-4xl font-light text-foreground">{n}</span>
                   <p className="mt-3 text-muted-foreground font-light leading-relaxed">{c(`b2b.steps.${n}`)}</p>
-                </li>
+                </motion.li>
               ))}
-            </ol>
+            </Stagger>
           </div>
         </section>
 
         {/* Partner FAQ — same questions as the FAQPage JSON-LD in src/seo/site.ts */}
         <section id="faq" className="py-20 md:py-28 bg-background border-t border-border">
           <div className="container mx-auto px-6 max-w-3xl">
-            <h2 className="font-display text-3xl md:text-5xl font-light text-foreground text-center tracking-wide mb-12">
-              {c("b2b.faq.heading")}
-            </h2>
+            <RiseText
+              text={c("b2b.faq.heading")}
+              className="font-display text-3xl md:text-5xl font-light text-foreground text-center tracking-wide mb-12"
+            />
             <Accordion type="single" collapsible className="border-t border-foreground">
               {b2bFaq().map((faq, i) => (
                 <AccordionItem key={i} value={`b2b-faq-${i}`} className="border-b border-foreground">
@@ -342,26 +315,22 @@ const B2B = () => {
 
         {/* Cross-link tiles to other destinations */}
         <CategoryTiles
-          eyebrow="Дивіться також"
           heading="Інші напрямки пекарні"
           tiles={[
             {
               to: "/clients",
-              eyebrow: "АВТОРСЬКІ ВИРОБИ",
-              title: "МЕНЮ ",
+              title: "МЕНЮ",
               image: breadSliced,
               alt: "Меню пекарні Перемога для гостей у Києві",
             },
             {
               to: "/standard-line",
-              eyebrow: "МАСОВИЙ РИНОК",
-              title: "СТАНДАРТИЗОВАНА ЛІНІЙКА ",
+              title: "СТАНДАРТИЗОВАНА ЛІНІЙКА",
               image: heroBakery,
               alt: "Стандартизована лінійка пекарні Перемога",
             },
             {
               to: "/",
-              eyebrow: "Головна",
               title: "На головну",
               image: b2bCake,
               alt: "Повернутись на головну сторінку",

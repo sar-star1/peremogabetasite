@@ -1,39 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
-import {
-  ArrowLeft,
-  MapPin,
-  Package,
-  CalendarClock,
-  Phone,
-  Instagram,
-  Sandwich,
-  Beef,
-  Flame,
-  Wheat,
-  Coffee,
-  Plus,
-  Minus,
-} from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
-const BaguetteIcon = ({ className, strokeWidth = 1.5 }: { className?: string; strokeWidth?: number }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={strokeWidth}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M4 18c1.5-3 3-7 4.5-9s3.5-3 5-2.5 3 3 4 5.5 2 6.5 2.5 8.5" />
-    <path d="M4.5 16.5c1.5-2.5 3-6 4.5-8s3.5-2.5 5-2 3 2.5 4 5 2 6 2.5 8" />
-    <path d="M5 15c1.5-2 3-5 4.5-7s3.5-2 5-1.5 3 2 4 4.5 2 5.5 2.5 7.5" />
-    <path d="M6 13.5c1.5-1.5 3-4 4.5-6s3.5-1.5 5-1 3 1.5 4 4 2 5 2.5 7" />
-  </svg>
-);
 import Navbar from "@/components/Navbar";
+import { RiseText } from "@/components/motion";
 import FooterSection from "@/components/FooterSection";
 import CategoryTiles from "@/components/CategoryTiles";
 import b2bSupreme from "@/assets/b2b-supreme-croissants.jpeg";
@@ -53,7 +23,6 @@ type Product = {
   short: string;
   weight: string;
   image: string;
-  icon: React.ComponentType<{ className?: string; strokeWidth?: string | number }>;
   tags: string[];
   formats?: string[];
   uses: string[];
@@ -70,7 +39,6 @@ const products: Product[] = [
     short: "Щільна м'якушка, тримає форму, не кришиться.",
     weight: "500 г",
     image: branAsset,
-    icon: Wheat,
     tags: ["Нарізний", "Цілий"],
     formats: ["Нарізний — рівні скибки", "Цілий — під власну нарізку"],
     uses: ["Сендвічі", "Хлібна корзина", "Подача до супів"],
@@ -86,7 +54,6 @@ const products: Product[] = [
     short: "Тримає начинку та соуси, не розмокає.",
     weight: "80 г",
     image: burgerAsset,
-    icon: Beef,
     tags: ["З кунжутом"],
     uses: ["Класичні бургери", "Авторські бургери", "Takeaway"],
     perks: [
@@ -106,7 +73,6 @@ const products: Product[] = [
     short: "Не деформується при пресуванні на грилі.",
     weight: "120 г",
     image: paniniAsset,
-    icon: Flame,
     uses: ["Класичні паніні", "Гарячі сендвічі", "Доставка"],
     perks: [
       "Рівномірно підсмажується",
@@ -125,7 +91,6 @@ const products: Product[] = [
     short: "Хрустка скоринка, еластична м'якушка.",
     weight: "150 г",
     image: baguetteAsset,
-    icon: BaguetteIcon,
     tags: ["Цілий", "Під сендвіч"],
     formats: ["Цілий — для власної нарізки", "З надрізами — швидка подача"],
     uses: ["Сендвічі", "Брускети", "Хлібна корзина"],
@@ -145,23 +110,6 @@ const products: Product[] = [
     short: "Рівномірна пористість, м'яка еластична м'якушка.",
     weight: "—",
     image: toastAsset,
-    icon: ({ className, strokeWidth = 1.5 }: { className?: string; strokeWidth?: number }) => (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={className}
-      >
-        <path d="M4 16c0-3 2.5-6 5-6h6c2.5 0 5 3 5 6v3c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1z" />
-        <path d="M6 10V8c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v2" />
-        <path d="M9 17v2" />
-        <path d="M12 17v2" />
-        <path d="M15 17v2" />
-      </svg>
-    ),
     tags: ["Нарізний", "Цілий"],
     formats: ["Нарізний — рівні скибки", "Цілий — під власний формат"],
     uses: ["Тости", "Сендвічі", "Сніданки", "Takeaway"],
@@ -184,17 +132,10 @@ const facts = [
   { value: "Київ", label: "та область" },
 ];
 
-const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <span className="font-body text-[11px] uppercase tracking-[0.4em] text-accent-blue">
-    {children}
-  </span>
-);
-
 const StandardLine = () => {
   const [activeId, setActiveId] = useState(products[0].id);
   const [specsOpen, setSpecsOpen] = useState(false);
   const active = products.find((p) => p.id === activeId)!;
-  const ActiveIcon = active.icon;
 
   return (
     <div className="min-h-screen">
@@ -203,13 +144,6 @@ const StandardLine = () => {
         {/* Hero */}
         <section className="relative overflow-hidden bg-accent-blue-soft">
           <div className="container mx-auto px-6 pt-6 pb-16 md:pt-8 md:pb-24">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-12 font-light"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              На головну
-            </Link>
 
             <div className="grid md:grid-cols-12 gap-10 items-end">
               <motion.div
@@ -218,11 +152,9 @@ const StandardLine = () => {
                 transition={{ duration: 0.7 }}
                 className="md:col-span-7"
               >
-                <Eyebrow>HoReCa · B2B</Eyebrow>
-                <h1 className="font-display-black text-foreground text-5xl md:text-7xl lg:text-8xl mt-5 leading-[0.9]">
-                  Базова
-                  <br />
-                  Лінійка
+                <h1 className="font-display-black text-foreground text-5xl md:text-7xl lg:text-8xl leading-[0.9]">
+                  <RiseText as="span" by="char" onLoad delay={0.2} text="Базова" className="block" />{" "}
+                  <RiseText as="span" by="char" onLoad delay={0.45} text="Лінійка" className="block" />
                 </h1>
                 <p className="mt-8 max-w-md text-muted-foreground text-base md:text-lg leading-[1.7] font-light">
                   Однакова вага, стабільна якість, прогнозована собівартість.
@@ -267,17 +199,13 @@ const StandardLine = () => {
         <section className="py-20 md:py-28 border-t border-border">
           <div className="container mx-auto px-6">
             <div className="max-w-3xl mb-12">
-              <Eyebrow>Оберіть продукт</Eyebrow>
-              <h2 className="font-display-black text-foreground text-4xl md:text-5xl leading-[0.95] mt-4">
-                П'ять позицій. Натисніть, щоб дослідити.
-              </h2>
+              <RiseText text="П'ять базових позицій" className="font-display-black text-foreground text-4xl md:text-5xl leading-[0.95]" />
             </div>
 
             {/* Picker */}
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-10 max-w-5xl">
               {products.map((p) => {
-                const Icon = p.icon;
-                const isActive = p.id === activeId;
+                                const isActive = p.id === activeId;
                 return (
                   <button
                     key={p.id}
@@ -291,12 +219,6 @@ const StandardLine = () => {
                         : "bg-background border-border hover:border-accent-blue hover:-translate-y-1"
                     }`}
                   >
-                    <Icon
-                      className={`w-6 h-6 ${
-                        isActive ? "text-primary-foreground" : "text-accent-blue"
-                      }`}
-                      strokeWidth={1.5}
-                    />
                     <div
                       className={`mt-4 font-body text-[10px] uppercase tracking-[0.25em] ${
                         isActive ? "text-primary-foreground/70" : "text-muted-foreground"
@@ -342,11 +264,7 @@ const StandardLine = () => {
 
                 {/* Content */}
                 <div className="md:col-span-7 flex flex-col">
-                  <div className="flex items-center gap-3">
-                    <ActiveIcon className="w-5 h-5 text-accent-blue" strokeWidth={1.5} />
-                    <Eyebrow>Базова лінійка</Eyebrow>
-                  </div>
-                  <h3 className="font-display-black text-foreground text-4xl md:text-5xl leading-[0.95] mt-3">
+                  <h3 className="font-display-black text-foreground text-4xl md:text-5xl leading-[0.95]">
                     {active.name}
                   </h3>
                   <p className="mt-5 text-muted-foreground text-base font-light leading-[1.7] max-w-lg">
@@ -466,17 +384,14 @@ const StandardLine = () => {
               transition={{ duration: 0.7 }}
               className="max-w-3xl"
             >
-              <Eyebrow>Старт співпраці</Eyebrow>
-              <h2 className="font-display-black text-foreground text-4xl md:text-6xl leading-[0.95] mt-5">
-                Почати — просто
-              </h2>
+              <RiseText text="Почати — просто" className="font-display-black text-foreground text-4xl md:text-6xl leading-[0.95]" />
             </motion.div>
 
             <div className="mt-16 grid md:grid-cols-3 gap-6 max-w-5xl">
               {[
-                { icon: MapPin, label: "Доставка", value: "Київ та область" },
-                { icon: Package, label: "Мін. замовлення", value: "від 100 од." },
-                { icon: CalendarClock, label: "Графік", value: "Регулярно" },
+                { label: "Доставка", value: "Київ та область" },
+                { label: "Мін. замовлення", value: "від 100 од." },
+                { label: "Графік", value: "Регулярно" },
               ].map((card, i) => (
                 <motion.div
                   key={card.label}
@@ -486,8 +401,7 @@ const StandardLine = () => {
                   transition={{ duration: 0.5, delay: i * 0.08 }}
                   className="bg-background p-8 border-t-2 border-accent-blue hover:-translate-y-1 transition-transform"
                 >
-                  <card.icon className="w-6 h-6 text-accent-blue" strokeWidth={1.5} />
-                  <span className="block font-body text-[11px] uppercase tracking-[0.3em] text-muted-foreground mt-6">
+                  <span className="block font-body text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
                     {card.label}
                   </span>
                   <div className="font-display-black text-foreground text-2xl mt-2 leading-tight">
@@ -504,14 +418,10 @@ const StandardLine = () => {
           <div className="container mx-auto px-6">
             <div className="grid md:grid-cols-12 gap-10 max-w-5xl">
               <div className="md:col-span-5">
-                <Eyebrow>Контакти</Eyebrow>
-                <h2 className="font-display-black text-foreground text-4xl md:text-5xl mt-4 leading-[0.95]">
-                  На зв'язку
-                </h2>
+                <RiseText text="На зв'язку" className="font-display-black text-foreground text-4xl md:text-5xl leading-[0.95]" />
               </div>
               <div className="md:col-span-7 grid sm:grid-cols-2 gap-8 text-sm">
                 <div>
-                  <MapPin className="w-5 h-5 text-accent-blue mb-3" strokeWidth={1.5} />
                   <span className="font-body text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
                     Адреса
                   </span>
@@ -522,7 +432,6 @@ const StandardLine = () => {
                   </p>
                 </div>
                 <div>
-                  <Phone className="w-5 h-5 text-accent-blue mb-3" strokeWidth={1.5} />
                   <span className="font-body text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
                     Телефон
                   </span>
@@ -534,7 +443,6 @@ const StandardLine = () => {
                   </a>
                 </div>
                 <div>
-                  <Instagram className="w-5 h-5 text-accent-blue mb-3" strokeWidth={1.5} />
                   <span className="font-body text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
                     Instagram
                   </span>
@@ -553,26 +461,22 @@ const StandardLine = () => {
         </section>
 
         <CategoryTiles
-          eyebrow="Дивіться також"
           heading="Інші напрямки пекарні"
           tiles={[
             {
               to: "/b2b",
-              eyebrow: "ДЛЯ ПАРТНЕРСТВА",
-              title: "HORECA (B2B) ",
+              title: "HORECA (B2B)",
               image: b2bSupreme,
               alt: "HoReCa (B2B) співпраця для кав'ярень та ресторанів",
             },
             {
               to: "/clients",
-              eyebrow: "АВТОРСЬКІ ВИРОБИ",
-              title: "МЕНЮ ",
+              title: "МЕНЮ",
               image: b2bCake,
               alt: "Меню та адреса пекарні Перемога",
             },
             {
               to: "/",
-              eyebrow: "Головна",
               title: "На головну",
               image: breadSliced,
               alt: "Повернутись на головну сторінку",

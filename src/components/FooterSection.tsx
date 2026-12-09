@@ -1,18 +1,18 @@
 import { Link } from "react-router-dom";
 import { c } from "@/content";
+import { RiseText } from "@/components/motion";
 
 const FooterSection = () => {
   return (
-    <footer className="py-16 bg-foreground text-background">
+    <footer className="pt-16 pb-32 bg-foreground text-background">
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center text-center">
-          <span className="font-display-black text-background text-2xl md:text-3xl uppercase leading-none">
-            PEREMOGA
-          </span>
-          <span className="font-display-black text-background text-2xl md:text-3xl uppercase leading-none">
-            BAKERY
-          </span>
-          <p className="text-[11px] font-body uppercase tracking-[0.4em] text-background/50 mt-3 mb-10">
+          {/* Closing wordmark, rising letter by letter like the one on the first screen. */}
+          <div className="font-display-black text-background uppercase leading-[0.85] text-[15vw] md:text-[9rem] lg:text-[11rem]">
+            <RiseText as="span" by="char" text="PEREMOGA" className="block" stagger={0.035} />{" "}
+            <RiseText as="span" by="char" text="BAKERY" className="block" stagger={0.035} delay={0.2} />
+          </div>
+          <p className="text-[11px] font-body uppercase tracking-[0.4em] text-background/50 mt-6 mb-10">
             {c("footer.tagline")}
           </p>
 

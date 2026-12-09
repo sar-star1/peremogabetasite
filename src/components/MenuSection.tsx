@@ -29,10 +29,7 @@ const MenuSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16 max-w-3xl mx-auto"
         >
-          <span className="font-body text-[11px] uppercase tracking-[0.4em] text-muted-foreground">
-            Для вас
-          </span>
-          <h2 className="font-display-black text-foreground text-4xl md:text-6xl lg:text-7xl uppercase mt-4 leading-[0.9]">
+          <h2 className="font-display-black text-foreground text-4xl md:text-6xl lg:text-7xl uppercase leading-[0.9]">
             Оберіть своє задоволення
           </h2>
           <p className="text-muted-foreground max-w-md mx-auto font-light text-sm mt-6">

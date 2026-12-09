@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Route, Routes } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import { ScrollProgress } from "./components/motion.tsx";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -20,6 +22,7 @@ import CookiePolicy from "./pages/CookiePolicy.tsx";
 const AppShell = ({ Router }: { Router: (props: { children: ReactNode }) => JSX.Element }) => {
   const queryClient = new QueryClient();
   return (
+    <MotionConfig reducedMotion="user">
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
@@ -27,6 +30,7 @@ const AppShell = ({ Router }: { Router: (props: { children: ReactNode }) => JSX.
         <Router>
           <ScrollToTop />
           <RouteHead />
+          <ScrollProgress />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/standard-line" element={<StandardLine />} />
@@ -41,6 +45,7 @@ const AppShell = ({ Router }: { Router: (props: { children: ReactNode }) => JSX.
         </Router>
       </TooltipProvider>
     </QueryClientProvider>
+    </MotionConfig>
   );
 };
 

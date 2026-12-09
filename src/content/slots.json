@@ -28,12 +28,6 @@
         "default": "/site/hero.webp"
       },
       {
-        "key": "home.hero.eyebrow",
-        "label": "Надпис над назвою",
-        "type": "text",
-        "default": "KYIV · 2021"
-      },
-      {
         "key": "home.hero.title1",
         "label": "Назва — перший рядок",
         "type": "text",
@@ -70,12 +64,6 @@
     "section": "Напрямки (три картки)",
     "slots": [
       {
-        "key": "home.tiles.eyebrow",
-        "label": "Надпис над заголовком",
-        "type": "text",
-        "default": "ВАШ НАПРЯМОК"
-      },
-      {
         "key": "home.tiles.heading",
         "label": "Заголовок",
         "type": "text",
@@ -94,12 +82,6 @@
         "default": "/site/supreme-croissants.webp"
       },
       {
-        "key": "home.tiles.1.eyebrow",
-        "label": "Картка 1 — надпис",
-        "type": "text",
-        "default": "ДЛЯ ПАРТНЕРСТВА"
-      },
-      {
         "key": "home.tiles.1.title",
         "label": "Картка 1 — заголовок",
         "type": "text",
@@ -112,12 +94,6 @@
         "default": "/site/bread-sliced.webp"
       },
       {
-        "key": "home.tiles.2.eyebrow",
-        "label": "Картка 2 — надпис",
-        "type": "text",
-        "default": "АВТОРСЬКІ ВИРОБИ"
-      },
-      {
         "key": "home.tiles.2.title",
         "label": "Картка 2 — заголовок",
         "type": "text",
@@ -128,12 +104,6 @@
         "label": "Картка 3 (стандартизована лінійка) — фото",
         "type": "image",
         "default": "/site/bread-basket.webp"
-      },
-      {
-        "key": "home.tiles.3.eyebrow",
-        "label": "Картка 3 — надпис",
-        "type": "text",
-        "default": "МАСОВИЙ РИНОК"
       },
       {
         "key": "home.tiles.3.title",
@@ -152,12 +122,6 @@
         "label": "Фото",
         "type": "image",
         "default": "/site/team.webp"
-      },
-      {
-        "key": "home.promo1.eyebrow",
-        "label": "Надпис над заголовком",
-        "type": "text",
-        "default": "Реміснича пекарня · з 2021"
       },
       {
         "key": "home.promo1.title",
@@ -190,12 +154,6 @@
         "default": "/site/promo-desserts.webp"
       },
       {
-        "key": "home.promo2.eyebrow",
-        "label": "Надпис над заголовком",
-        "type": "text",
-        "default": "Випічка · десерти · хліб"
-      },
-      {
         "key": "home.promo2.title",
         "label": "Заголовок",
         "type": "text",
@@ -224,12 +182,6 @@
         "label": "Фото",
         "type": "image",
         "default": "/site/supreme-croissants.webp"
-      },
-      {
-        "key": "home.promo3.eyebrow",
-        "label": "Надпис над заголовком",
-        "type": "text",
-        "default": "B2B · для закладів"
       },
       {
         "key": "home.promo3.title",
@@ -262,12 +214,6 @@
         "default": "/site/bread-basket.webp"
       },
       {
-        "key": "home.promo4.eyebrow",
-        "label": "Надпис над заголовком",
-        "type": "text",
-        "default": "Масовий ринок"
-      },
-      {
         "key": "home.promo4.title",
         "label": "Заголовок",
         "type": "text",
@@ -291,12 +237,6 @@
     "page": "Головна",
     "section": "Відгуки",
     "slots": [
-      {
-        "key": "home.reviews.eyebrow",
-        "label": "Надпис над заголовком",
-        "type": "text",
-        "default": "Успіх наших гостей"
-      },
       {
         "key": "home.reviews.heading",
         "label": "Заголовок",
@@ -345,12 +285,6 @@
     "page": "Головна",
     "section": "Питання та відповіді (FAQ)",
     "slots": [
-      {
-        "key": "home.faq.eyebrow",
-        "label": "Надпис над заголовком",
-        "type": "text",
-        "default": "Маєте запитання?"
-      },
       {
         "key": "home.faq.heading",
         "label": "Заголовок",
@@ -436,12 +370,6 @@
     "section": "Контакти",
     "slots": [
       {
-        "key": "contact.eyebrow",
-        "label": "Надпис над заголовком",
-        "type": "text",
-        "default": "Зробіть перший крок"
-      },
-      {
         "key": "contact.heading",
         "label": "Заголовок",
         "type": "text",
@@ -507,12 +435,6 @@
     "page": "Для закладів (B2B)",
     "section": "Перший екран",
     "slots": [
-      {
-        "key": "b2b.hero.eyebrow",
-        "label": "Надпис над заголовком",
-        "type": "text",
-        "default": "ДЛЯ ПАРТНЕРСТВА"
-      },
       {
         "key": "b2b.hero.title",
         "label": "Заголовок (головний для Google)",

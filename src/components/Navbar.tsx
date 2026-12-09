@@ -1,13 +1,21 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import peremogaLogo from "@/assets/peremoga-logo.jpg";
 import { c } from "@/content";
+import { EASE } from "@/components/motion";
 
-const bakeryInfo = [
-  { label: "Адреса", value: c("nav.address") },
-  { label: "Графік", value: c("nav.hours") },
+const links = [
+  { to: "/clients", label: "Меню" },
+  { to: "/b2b", label: "Для закладів" },
+  { to: "/standard-line", label: "Базова лінійка" },
+  { to: "/#contact", label: "Контакти" },
 ];
+
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  `relative font-body text-[11px] uppercase tracking-[0.3em] text-foreground py-2 after:absolute after:left-0 after:bottom-0.5 after:h-px after:w-full after:bg-foreground after:origin-left after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+    isActive ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
+  }`;
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -15,76 +23,112 @@ const Navbar = () => {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <nav
-      role="navigation"
       aria-label="Головна навігація Peremoga Bakery"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background ${
-        scrolled ? "border-b border-border py-3" : "py-5"
+      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,border-color] duration-500 bg-background border-b ${
+        scrolled ? "border-border py-3" : "border-transparent py-5"
       }`}
     >
-      <div className="container mx-auto flex items-center justify-between px-6">
-        {/* Wordmark left */}
-        <Link to="/" className="flex items-center" aria-label="Peremoga Bakery">
+      <div className="container mx-auto flex items-center justify-between gap-6 px-6">
+        <Link to="/" className="flex items-center shrink-0" aria-label="Peremoga Bakery — на головну">
           <img
             src={peremogaLogo}
             alt="Peremoga Bakery"
-            className="h-12 md:h-14 w-auto object-contain mix-blend-multiply rounded-full"
+            width={56}
+            height={56}
+            className={`w-auto object-contain mix-blend-multiply rounded-full transition-[height] duration-500 ${
+              scrolled ? "h-10 md:h-11" : "h-12 md:h-14"
+            }`}
           />
         </Link>
 
-        {/* Center city tag */}
-        <div className="hidden md:flex flex-1 justify-center">
-          <span className="font-body text-[11px] uppercase tracking-[0.4em] text-foreground">
-            Kyiv
-          </span>
+        <div className="hidden md:flex flex-1 justify-center gap-8 lg:gap-10">
+          {links.map((l) =>
+            l.to.includes("#") ? (
+              <Link key={l.to} to={l.to} className={linkClass({ isActive: false })}>
+                {l.label}
+              </Link>
+            ) : (
+              <NavLink key={l.to} to={l.to} end className={linkClass}>
+                {l.label}
+              </NavLink>
+            ),
+          )}
         </div>
 
-        {/* Right cluster — bakery info */}
-        <div className="hidden md:flex items-center gap-6">
-          {bakeryInfo.map((item) => (
-            <div key={item.label} className="flex flex-col leading-tight text-right">
-              <span className="font-body text-[9px] uppercase tracking-[0.3em] text-foreground/60">
-                {item.label}
-              </span>
-              <span className="font-body text-[11px] uppercase tracking-[0.18em] text-foreground">
-                {item.value}
-              </span>
-            </div>
-          ))}
+        <div className="hidden xl:flex flex-col leading-tight text-right shrink-0">
+          <span className="font-body text-[11px] uppercase tracking-[0.18em] text-foreground">{c("nav.address")}</span>
+          <span className="font-body text-[11px] uppercase tracking-[0.18em] text-muted-foreground">{c("nav.hours")}</span>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile toggle: two lines that fold into a cross */}
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-foreground"
-          aria-label="Меню"
+          onClick={() => setMobileOpen((v) => !v)}
+          className="md:hidden relative -mr-2 h-11 w-11 text-foreground"
+          aria-label={mobileOpen ? "Закрити меню" : "Відкрити меню"}
+          aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
+          <span
+            className={`absolute left-1/2 top-1/2 h-px w-6 -translate-x-1/2 bg-current transition-transform duration-300 ${
+              mobileOpen ? "rotate-45" : "-translate-y-[4px]"
+            }`}
+          />
+          <span
+            className={`absolute left-1/2 top-1/2 h-px w-6 -translate-x-1/2 bg-current transition-transform duration-300 ${
+              mobileOpen ? "-rotate-45" : "translate-y-[4px]"
+            }`}
+          />
         </button>
       </div>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden bg-background border-t border-border">
-          <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
-            {bakeryInfo.map((item) => (
-              <div key={item.label} className="flex flex-col leading-tight">
-                <span className="font-body text-[9px] uppercase tracking-[0.3em] text-foreground/60">
-                  {item.label}
-                </span>
-                <span className="font-body text-[12px] uppercase tracking-[0.18em] text-foreground">
-                  {item.value}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="md:hidden overflow-hidden bg-background border-t border-border"
+          >
+            <motion.div
+              className="container mx-auto px-6 py-8 flex flex-col gap-5"
+              initial="hidden"
+              animate="shown"
+              variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
+            >
+              {links.map((l) => (
+                <motion.div
+                  key={l.to}
+                  variants={{ hidden: { opacity: 0, y: 14 }, shown: { opacity: 1, y: 0 } }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                >
+                  <Link
+                    to={l.to}
+                    onClick={() => setMobileOpen(false)}
+                    className="font-display-black text-foreground text-3xl uppercase leading-none"
+                  >
+                    {l.label}
+                  </Link>
+                </motion.div>
+              ))}
+              <motion.div
+                variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }}
+                className="mt-4 border-t border-border pt-5 flex flex-col gap-1"
+              >
+                <span className="font-body text-[12px] uppercase tracking-[0.18em] text-foreground">{c("nav.address")}</span>
+                <span className="font-body text-[12px] uppercase tracking-[0.18em] text-muted-foreground">{c("nav.hours")}</span>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
