@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
@@ -17,11 +17,24 @@ import RouteHead from "./components/RouteHead.tsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
 import Terms from "./pages/Terms.tsx";
 import CookiePolicy from "./pages/CookiePolicy.tsx";
+import { MobileStyle, PreviewBridge } from "./mobile.tsx";
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 // Shared by the browser entry (BrowserRouter) and the prerender entry
 // (StaticRouter) — the router is passed in as `Router`.
 const AppShell = ({ Router }: { Router: (props: { children: ReactNode }) => JSX.Element }) => {
-  const queryClient = new QueryClient();
+  const [queryClient] = useState(() => new QueryClient());
+  // Dashboard live preview: a changed text re-mounts the pages; keep the scroll position.
+  const [textVersion, setTextVersion] = useState(0);
+  const scrollY = useRef(0);
+  const onPreviewText = useCallback(() => {
+    scrollY.current = window.scrollY;
+    setTextVersion((v) => v + 1);
+  }, []);
+  useIsoLayoutEffect(() => {
+    if (textVersion) window.scrollTo(0, scrollY.current);
+  }, [textVersion]);
   return (
     <MotionConfig reducedMotion="user">
     <QueryClientProvider client={queryClient}>
@@ -33,7 +46,9 @@ const AppShell = ({ Router }: { Router: (props: { children: ReactNode }) => JSX.
           <RouteHead />
           <ScrollProgress />
           <Snowfall />
-          <Routes>
+          <MobileStyle />
+          <PreviewBridge onText={onPreviewText} />
+          <Routes key={textVersion}>
             <Route path="/" element={<Index />} />
             <Route path="/standard-line" element={<StandardLine />} />
             <Route path="/b2b" element={<B2B />} />

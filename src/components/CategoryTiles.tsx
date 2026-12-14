@@ -54,7 +54,7 @@ const CategoryTiles = ({
           className="mb-16 max-w-3xl font-display-black text-foreground text-4xl md:text-6xl lg:text-7xl uppercase leading-[0.9]"
         />
 
-        <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10" gap={0.14}>
+        <Stagger className="m-tiles grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10" gap={0.14}>
           {tiles.map((tile, i) => (
             <motion.div key={tile.to} variants={staggerItem} className={i % 2 === 1 ? "md:mt-16" : ""}>
               <Link to={tile.to} className="group block">

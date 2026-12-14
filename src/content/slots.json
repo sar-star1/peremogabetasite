@@ -46,16 +46,88 @@
         "default": "АВТОРСЬКІ ВИРОБИ"
       },
       {
+        "key": "home.hero.cta1.to",
+        "label": "Кнопка 1 веде на",
+        "type": "choice",
+        "options": [
+          {
+            "value": "/clients",
+            "label": "Меню"
+          },
+          {
+            "value": "/b2b",
+            "label": "Для закладів"
+          },
+          {
+            "value": "/standard-line",
+            "label": "Базова лінійка"
+          },
+          {
+            "value": "/#contact",
+            "label": "Контакти"
+          }
+        ],
+        "default": "/clients"
+      },
+      {
         "key": "home.hero.cta2",
         "label": "Кнопка 2 (B2B)",
         "type": "text",
         "default": "HORECA (B2B)"
       },
       {
+        "key": "home.hero.cta2.to",
+        "label": "Кнопка 2 веде на",
+        "type": "choice",
+        "options": [
+          {
+            "value": "/clients",
+            "label": "Меню"
+          },
+          {
+            "value": "/b2b",
+            "label": "Для закладів"
+          },
+          {
+            "value": "/standard-line",
+            "label": "Базова лінійка"
+          },
+          {
+            "value": "/#contact",
+            "label": "Контакти"
+          }
+        ],
+        "default": "/b2b"
+      },
+      {
         "key": "home.hero.cta3",
         "label": "Кнопка 3 (стандартизована лінійка)",
         "type": "text",
         "default": "СТАНДАРТИЗОВАНА ЛІНІЙКА"
+      },
+      {
+        "key": "home.hero.cta3.to",
+        "label": "Кнопка 3 веде на",
+        "type": "choice",
+        "options": [
+          {
+            "value": "/clients",
+            "label": "Меню"
+          },
+          {
+            "value": "/b2b",
+            "label": "Для закладів"
+          },
+          {
+            "value": "/standard-line",
+            "label": "Базова лінійка"
+          },
+          {
+            "value": "/#contact",
+            "label": "Контакти"
+          }
+        ],
+        "default": "/standard-line"
       }
     ]
   },
@@ -656,6 +728,1436 @@
         "label": "Відповідь 8",
         "type": "longtext",
         "default": "Класичні та круглі круасани, солоні круасани й сендвічі на крафтовому хлібі, еклери, чізкейки, торти, тарти, кіші, донати, макарони, порційні десерти та хліб на заквасці — близько 90 позицій власної рецептури."
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Загальне",
+    "slots": [
+      {
+        "key": "m.text",
+        "label": "Розмір тексту на телефоні",
+        "type": "choice",
+        "options": [
+          {
+            "value": "s",
+            "label": "Менший"
+          },
+          {
+            "value": "m",
+            "label": "Як зараз"
+          },
+          {
+            "value": "l",
+            "label": "Більший"
+          }
+        ],
+        "default": "m"
+      },
+      {
+        "key": "m.headings",
+        "label": "Розмір заголовків",
+        "type": "choice",
+        "options": [
+          {
+            "value": "s",
+            "label": "Менший"
+          },
+          {
+            "value": "m",
+            "label": "Як зараз"
+          },
+          {
+            "value": "l",
+            "label": "Більший"
+          }
+        ],
+        "default": "m"
+      },
+      {
+        "key": "m.padding",
+        "label": "Відступ від країв екрана",
+        "type": "choice",
+        "options": [
+          {
+            "value": "narrow",
+            "label": "Вузький"
+          },
+          {
+            "value": "normal",
+            "label": "Як зараз"
+          },
+          {
+            "value": "wide",
+            "label": "Широкий"
+          }
+        ],
+        "default": "normal"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Кнопки",
+    "slots": [
+      {
+        "key": "m.btn.style",
+        "label": "Вигляд кнопок",
+        "type": "choice",
+        "options": [
+          {
+            "value": "filled",
+            "label": "Заповнені"
+          },
+          {
+            "value": "outline",
+            "label": "Контурні"
+          }
+        ],
+        "default": "filled"
+      },
+      {
+        "key": "m.btn.bg",
+        "label": "Колір кнопок",
+        "type": "color",
+        "default": "#0a0a0a"
+      },
+      {
+        "key": "m.btn.fg",
+        "label": "Колір тексту на кнопках",
+        "type": "color",
+        "default": "#ffffff"
+      },
+      {
+        "key": "m.btn.size",
+        "label": "Розмір кнопок",
+        "type": "choice",
+        "options": [
+          {
+            "value": "s",
+            "label": "Менший"
+          },
+          {
+            "value": "m",
+            "label": "Як зараз"
+          },
+          {
+            "value": "l",
+            "label": "Більший"
+          }
+        ],
+        "default": "m"
+      },
+      {
+        "key": "m.btn.shape",
+        "label": "Форма кнопок",
+        "type": "choice",
+        "options": [
+          {
+            "value": "pill",
+            "label": "Овальні"
+          },
+          {
+            "value": "rounded",
+            "label": "Заокруглені"
+          },
+          {
+            "value": "square",
+            "label": "Прямокутні"
+          }
+        ],
+        "default": "pill"
+      },
+      {
+        "key": "m.bar.show",
+        "label": "Плаваюча панель кнопок внизу екрана",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.bar.layout",
+        "label": "Кнопки в панелі",
+        "type": "choice",
+        "options": [
+          {
+            "value": "row",
+            "label": "В рядок"
+          },
+          {
+            "value": "column",
+            "label": "Одна під одною"
+          }
+        ],
+        "default": "row"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Шапка",
+    "slots": [
+      {
+        "key": "m.header.color",
+        "label": "Колір шапки під час прокрутки",
+        "type": "choice",
+        "options": [
+          {
+            "value": "blue",
+            "label": "Блакитна"
+          },
+          {
+            "value": "white",
+            "label": "Біла"
+          }
+        ],
+        "default": "blue"
+      },
+      {
+        "key": "m.header.logo",
+        "label": "Розмір логотипа",
+        "type": "choice",
+        "options": [
+          {
+            "value": "s",
+            "label": "Менший"
+          },
+          {
+            "value": "m",
+            "label": "Як зараз"
+          },
+          {
+            "value": "l",
+            "label": "Більший"
+          }
+        ],
+        "default": "m"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: Перший екран (фото з назвою)",
+    "slots": [
+      {
+        "key": "m.hero.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.hero.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "1"
+      },
+      {
+        "key": "m.hero.height",
+        "label": "Висота",
+        "type": "choice",
+        "options": [
+          {
+            "value": "full",
+            "label": "На весь екран"
+          },
+          {
+            "value": "tall",
+            "label": "Три чверті екрана"
+          },
+          {
+            "value": "short",
+            "label": "Половина екрана"
+          }
+        ],
+        "default": "full"
+      },
+      {
+        "key": "m.hero.title",
+        "label": "Розмір назви PEREMOGA BAKERY",
+        "type": "choice",
+        "options": [
+          {
+            "value": "s",
+            "label": "Менший"
+          },
+          {
+            "value": "m",
+            "label": "Як зараз"
+          },
+          {
+            "value": "l",
+            "label": "Більший"
+          }
+        ],
+        "default": "m"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: Стрічка фото",
+    "slots": [
+      {
+        "key": "m.marquee.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.marquee.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "2"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: «Що вас цікавить?»",
+    "slots": [
+      {
+        "key": "m.tiles.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.tiles.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "3"
+      },
+      {
+        "key": "m.tiles.space",
+        "label": "Відступи зверху і знизу",
+        "type": "choice",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Менші"
+          },
+          {
+            "value": "normal",
+            "label": "Як зараз"
+          },
+          {
+            "value": "airy",
+            "label": "Більші"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "key": "m.tiles.bg",
+        "label": "Фон",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "white",
+            "label": "Білий"
+          },
+          {
+            "value": "blue",
+            "label": "Блакитний"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.tiles.align",
+        "label": "Вирівнювання тексту",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "left",
+            "label": "Зліва"
+          },
+          {
+            "value": "center",
+            "label": "По центру"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.tiles.layout",
+        "label": "Розташування карток",
+        "type": "choice",
+        "options": [
+          {
+            "value": "one",
+            "label": "Одна під одною"
+          },
+          {
+            "value": "two",
+            "label": "По дві в ряд"
+          },
+          {
+            "value": "swipe",
+            "label": "Гортати вбік"
+          }
+        ],
+        "default": "one"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: Блок 1 — команда",
+    "slots": [
+      {
+        "key": "m.promo1.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.promo1.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "4"
+      },
+      {
+        "key": "m.promo1.space",
+        "label": "Відступи зверху і знизу",
+        "type": "choice",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Менші"
+          },
+          {
+            "value": "normal",
+            "label": "Як зараз"
+          },
+          {
+            "value": "airy",
+            "label": "Більші"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "key": "m.promo1.bg",
+        "label": "Фон",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "white",
+            "label": "Білий"
+          },
+          {
+            "value": "blue",
+            "label": "Блакитний"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.promo1.align",
+        "label": "Вирівнювання тексту",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "left",
+            "label": "Зліва"
+          },
+          {
+            "value": "center",
+            "label": "По центру"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.promo1.photo",
+        "label": "Фото",
+        "type": "choice",
+        "options": [
+          {
+            "value": "above",
+            "label": "Над текстом"
+          },
+          {
+            "value": "below",
+            "label": "Під текстом"
+          },
+          {
+            "value": "hidden",
+            "label": "Не показувати"
+          }
+        ],
+        "default": "above"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: Блок 2 — авторські вироби",
+    "slots": [
+      {
+        "key": "m.promo2.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.promo2.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "5"
+      },
+      {
+        "key": "m.promo2.space",
+        "label": "Відступи зверху і знизу",
+        "type": "choice",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Менші"
+          },
+          {
+            "value": "normal",
+            "label": "Як зараз"
+          },
+          {
+            "value": "airy",
+            "label": "Більші"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "key": "m.promo2.bg",
+        "label": "Фон",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "white",
+            "label": "Білий"
+          },
+          {
+            "value": "blue",
+            "label": "Блакитний"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.promo2.align",
+        "label": "Вирівнювання тексту",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "left",
+            "label": "Зліва"
+          },
+          {
+            "value": "center",
+            "label": "По центру"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.promo2.photo",
+        "label": "Фото",
+        "type": "choice",
+        "options": [
+          {
+            "value": "above",
+            "label": "Над текстом"
+          },
+          {
+            "value": "below",
+            "label": "Під текстом"
+          },
+          {
+            "value": "hidden",
+            "label": "Не показувати"
+          }
+        ],
+        "default": "above"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: Блок 3 — для закладів",
+    "slots": [
+      {
+        "key": "m.promo3.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.promo3.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "6"
+      },
+      {
+        "key": "m.promo3.space",
+        "label": "Відступи зверху і знизу",
+        "type": "choice",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Менші"
+          },
+          {
+            "value": "normal",
+            "label": "Як зараз"
+          },
+          {
+            "value": "airy",
+            "label": "Більші"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "key": "m.promo3.bg",
+        "label": "Фон",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "white",
+            "label": "Білий"
+          },
+          {
+            "value": "blue",
+            "label": "Блакитний"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.promo3.align",
+        "label": "Вирівнювання тексту",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "left",
+            "label": "Зліва"
+          },
+          {
+            "value": "center",
+            "label": "По центру"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.promo3.photo",
+        "label": "Фото",
+        "type": "choice",
+        "options": [
+          {
+            "value": "above",
+            "label": "Над текстом"
+          },
+          {
+            "value": "below",
+            "label": "Під текстом"
+          },
+          {
+            "value": "hidden",
+            "label": "Не показувати"
+          }
+        ],
+        "default": "above"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: Блок 4 — базова лінійка",
+    "slots": [
+      {
+        "key": "m.promo4.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.promo4.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "7"
+      },
+      {
+        "key": "m.promo4.space",
+        "label": "Відступи зверху і знизу",
+        "type": "choice",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Менші"
+          },
+          {
+            "value": "normal",
+            "label": "Як зараз"
+          },
+          {
+            "value": "airy",
+            "label": "Більші"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "key": "m.promo4.bg",
+        "label": "Фон",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "white",
+            "label": "Білий"
+          },
+          {
+            "value": "blue",
+            "label": "Блакитний"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.promo4.align",
+        "label": "Вирівнювання тексту",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "left",
+            "label": "Зліва"
+          },
+          {
+            "value": "center",
+            "label": "По центру"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.promo4.photo",
+        "label": "Фото",
+        "type": "choice",
+        "options": [
+          {
+            "value": "above",
+            "label": "Над текстом"
+          },
+          {
+            "value": "below",
+            "label": "Під текстом"
+          },
+          {
+            "value": "hidden",
+            "label": "Не показувати"
+          }
+        ],
+        "default": "above"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: Відгуки",
+    "slots": [
+      {
+        "key": "m.reviews.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.reviews.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "8"
+      },
+      {
+        "key": "m.reviews.space",
+        "label": "Відступи зверху і знизу",
+        "type": "choice",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Менші"
+          },
+          {
+            "value": "normal",
+            "label": "Як зараз"
+          },
+          {
+            "value": "airy",
+            "label": "Більші"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "key": "m.reviews.bg",
+        "label": "Фон",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "white",
+            "label": "Білий"
+          },
+          {
+            "value": "blue",
+            "label": "Блакитний"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.reviews.align",
+        "label": "Вирівнювання тексту",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "left",
+            "label": "Зліва"
+          },
+          {
+            "value": "center",
+            "label": "По центру"
+          }
+        ],
+        "default": "auto"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: Часті запитання",
+    "slots": [
+      {
+        "key": "m.faq.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.faq.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "9"
+      },
+      {
+        "key": "m.faq.space",
+        "label": "Відступи зверху і знизу",
+        "type": "choice",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Менші"
+          },
+          {
+            "value": "normal",
+            "label": "Як зараз"
+          },
+          {
+            "value": "airy",
+            "label": "Більші"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "key": "m.faq.bg",
+        "label": "Фон",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "white",
+            "label": "Білий"
+          },
+          {
+            "value": "blue",
+            "label": "Блакитний"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.faq.align",
+        "label": "Вирівнювання тексту",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "left",
+            "label": "Зліва"
+          },
+          {
+            "value": "center",
+            "label": "По центру"
+          }
+        ],
+        "default": "auto"
+      }
+    ]
+  },
+  {
+    "page": "Мобільна версія",
+    "section": "Головна: Контакти",
+    "slots": [
+      {
+        "key": "m.contact.show",
+        "label": "Показувати на телефоні",
+        "type": "toggle",
+        "default": "on"
+      },
+      {
+        "key": "m.contact.order",
+        "label": "Місце на сторінці",
+        "type": "choice",
+        "options": [
+          {
+            "value": "1",
+            "label": "1-м"
+          },
+          {
+            "value": "2",
+            "label": "2-м"
+          },
+          {
+            "value": "3",
+            "label": "3-м"
+          },
+          {
+            "value": "4",
+            "label": "4-м"
+          },
+          {
+            "value": "5",
+            "label": "5-м"
+          },
+          {
+            "value": "6",
+            "label": "6-м"
+          },
+          {
+            "value": "7",
+            "label": "7-м"
+          },
+          {
+            "value": "8",
+            "label": "8-м"
+          },
+          {
+            "value": "9",
+            "label": "9-м"
+          },
+          {
+            "value": "10",
+            "label": "10-м"
+          }
+        ],
+        "default": "10"
+      },
+      {
+        "key": "m.contact.space",
+        "label": "Відступи зверху і знизу",
+        "type": "choice",
+        "options": [
+          {
+            "value": "compact",
+            "label": "Менші"
+          },
+          {
+            "value": "normal",
+            "label": "Як зараз"
+          },
+          {
+            "value": "airy",
+            "label": "Більші"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "key": "m.contact.bg",
+        "label": "Фон",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "white",
+            "label": "Білий"
+          },
+          {
+            "value": "blue",
+            "label": "Блакитний"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.contact.align",
+        "label": "Вирівнювання тексту",
+        "type": "choice",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Як зараз"
+          },
+          {
+            "value": "left",
+            "label": "Зліва"
+          },
+          {
+            "value": "center",
+            "label": "По центру"
+          }
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "m.contact.map",
+        "label": "Показувати карту",
+        "type": "toggle",
+        "default": "on"
       }
     ]
   }

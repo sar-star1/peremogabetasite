@@ -54,7 +54,7 @@ const PromoStrip = ({
     <section className={`py-20 md:py-28 ${blue ? "bg-brand-blue" : "bg-background"} overflow-x-clip`}>
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center max-w-6xl mx-auto">
-          <div className={`relative ${reverse ? "md:order-2" : ""}`}>
+          <div className={`m-promo-photo relative ${reverse ? "md:order-2" : ""}`}>
             <PaperOffset className={pastel} x={reverse ? 16 : -16} y={reverse ? -16 : 16} />
             <PhotoReveal
               src={image}

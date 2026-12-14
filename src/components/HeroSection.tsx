@@ -66,17 +66,18 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 1.3, ease: EASE }}
           className="fixed bottom-5 md:bottom-6 left-0 right-0 z-40 flex items-center justify-center pointer-events-none"
+          data-m-bar
         >
           <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-3 md:gap-4 bg-background/80 backdrop-blur-md border border-border rounded-full px-4 py-3 md:px-6 md:py-3.5 shadow-lg">
             {[
-              { to: "/clients", label: c("home.hero.cta1") },
-              { to: "/b2b", label: c("home.hero.cta2") },
-              { to: "/standard-line", label: c("home.hero.cta3") },
-            ].map((cta) => (
+              { to: c("home.hero.cta1.to"), label: c("home.hero.cta1") },
+              { to: c("home.hero.cta2.to"), label: c("home.hero.cta2") },
+              { to: c("home.hero.cta3.to"), label: c("home.hero.cta3") },
+            ].map((cta, i) => (
               <Link
-                key={cta.to}
+                key={i}
                 to={cta.to}
-                className="font-body text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-white bg-foreground rounded-full px-5 py-2.5 md:px-6 md:py-3 hover:bg-foreground/85 active:scale-[0.97] transition-[background-color,transform] duration-200"
+                className="m-btn font-body text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-white bg-foreground rounded-full px-5 py-2.5 md:px-6 md:py-3 hover:bg-foreground/85 active:scale-[0.97] transition-[background-color,transform] duration-200"
               >
                 {cta.label}
               </Link>

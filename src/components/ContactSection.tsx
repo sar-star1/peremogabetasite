@@ -75,7 +75,7 @@ const ContactSection = () => {
             whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
             viewport={{ once: true, margin: "0px 0px -12% 0px" }}
             transition={{ duration: 1.2, ease: EASE }}
-            className="overflow-hidden h-80 md:h-auto min-h-[420px]"
+            className="m-map overflow-hidden h-80 md:h-auto min-h-[420px]"
           >
             <iframe
               src={mapSrc}

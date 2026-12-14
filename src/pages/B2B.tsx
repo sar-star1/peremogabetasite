@@ -154,7 +154,7 @@ const B2B = () => {
 
               <a
                 href="#price"
-                className="inline-flex items-center justify-center mt-10 px-10 py-4 bg-foreground text-background font-body text-sm uppercase tracking-[0.2em] font-light hover:bg-foreground/90 transition-colors"
+                className="m-btn inline-flex items-center justify-center mt-10 px-10 py-4 bg-foreground text-background font-body text-sm uppercase tracking-[0.2em] font-light hover:bg-foreground/90 transition-colors"
               >
                 {c("b2b.hero.cta")}
               </a>
@@ -298,7 +298,7 @@ const B2B = () => {
               </label>
               <button
                 type="submit"
-                className="w-full mt-6 px-8 py-3 bg-foreground text-background font-body text-sm uppercase tracking-[0.15em] font-light hover:bg-foreground/90 transition-colors"
+                className="m-btn w-full mt-6 px-8 py-3 bg-foreground text-background font-body text-sm uppercase tracking-[0.15em] font-light hover:bg-foreground/90 transition-colors"
               >
                 Надіслати запит
               </button>
