@@ -178,7 +178,7 @@ const B2B = () => {
         </section>
 
         {/* Products */}
-        <section className="py-20 md:py-28 bg-background">
+        <section className="py-20 md:py-28 bg-brand-blue">
           <div className="container mx-auto px-6">
             <RiseText text="Наша продукція" className="text-center mb-16 font-display text-3xl md:text-5xl font-light text-foreground tracking-wide" />
 
@@ -228,7 +228,7 @@ const B2B = () => {
         </section>
 
         {/* Partner FAQ — same questions as the FAQPage JSON-LD in src/seo/site.ts */}
-        <section id="faq" className="py-20 md:py-28 bg-background border-t border-border">
+        <section id="faq" className="py-20 md:py-28 bg-brand-blue">
           <div className="container mx-auto px-6 max-w-3xl">
             <RiseText
               text={c("b2b.faq.heading")}

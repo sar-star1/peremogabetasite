@@ -31,7 +31,7 @@ const Navbar = () => {
   return (
     <nav
       aria-label="Головна навігація Peremoga Bakery"
-      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,border-color] duration-500 bg-background border-b ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,border-color] duration-500 bg-brand-blue border-b ${
         scrolled ? "border-border py-3" : "border-transparent py-5"
       }`}
     >
@@ -95,7 +95,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="md:hidden overflow-hidden bg-background border-t border-border"
+            className="md:hidden overflow-hidden bg-brand-blue border-t border-border"
           >
             <motion.div
               className="container mx-auto px-6 py-8 flex flex-col gap-5"

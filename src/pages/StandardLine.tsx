@@ -143,7 +143,7 @@ const StandardLine = () => {
       <Navbar />
       <main className="pt-24 text-primary">
         {/* Hero */}
-        <section className="relative overflow-hidden bg-accent-blue-soft">
+        <section className="relative overflow-hidden bg-brand-blue">
           <Decor name="larchBranch" flip turn={-8} className="top-0 -right-16 w-56 md:w-80" />
           <HangingBauble className="hidden md:flex left-[46%]" thread={100} size={44} delay={0.5} />
           <div className="container mx-auto px-6 pt-6 pb-16 md:pt-8 md:pb-24">
@@ -185,7 +185,7 @@ const StandardLine = () => {
             {/* Facts strip */}
             <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-accent-blue/20 border border-accent-blue/20">
               {facts.map((f) => (
-                <div key={f.label} className="bg-accent-blue-soft p-5 md:p-6">
+                <div key={f.label} className="bg-background p-5 md:p-6">
                   <div className="font-display-black text-foreground text-3xl md:text-4xl leading-none">
                     {f.value}
                   </div>
@@ -296,7 +296,7 @@ const StandardLine = () => {
                       {active.uses.map((u) => (
                         <span
                           key={u}
-                          className="bg-accent-blue-soft text-foreground text-sm px-3 py-1.5"
+                          className="bg-brand-blue text-foreground text-sm px-3 py-1.5"
                         >
                           {u}
                         </span>
@@ -378,7 +378,7 @@ const StandardLine = () => {
         </section>
 
         {/* Cooperation */}
-        <section className="py-24 md:py-32 bg-accent-blue-soft border-t border-border">
+        <section className="py-24 md:py-32 bg-brand-blue border-t border-border">
           <div className="container mx-auto px-6">
             <motion.div
               initial={{ opacity: 0, y: 16 }}

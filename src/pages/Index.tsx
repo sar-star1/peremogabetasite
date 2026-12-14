@@ -19,7 +19,7 @@ const Index = () => {
         <HeroSection />
         <PhotoMarquee direction="right" speed={70} />
 
-        <CategoryTiles heading={c("home.tiles.heading")} />
+        <CategoryTiles heading={c("home.tiles.heading")} className="!bg-brand-blue" />
 
         <PromoStrip
           imageAlt="Команда пекарні Перемога — серце ремісничої випічки в Києві"
@@ -34,6 +34,7 @@ const Index = () => {
 
         <PromoStrip
           reverse
+          blue
           accent={1}
           decor={<Decor name="pinecones" sway={0} className="-bottom-10 -left-8 w-32 md:w-40" />}
           title={c("home.promo2.title")}
@@ -57,6 +58,7 @@ const Index = () => {
 
         <PromoStrip
           reverse
+          blue
           accent={3}
           decor={<Decor name="treeEngraved" sway={0} className="-bottom-6 -right-8 w-24 md:w-32" />}
           title={c("home.promo4.title")}

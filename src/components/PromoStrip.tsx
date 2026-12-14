@@ -14,6 +14,8 @@ interface PromoStripProps {
   accent?: number;
   /** Optional seasonal decoration laid over the photo corner. */
   decor?: React.ReactNode;
+  /** Section background in the logo's blue instead of white. */
+  blue?: boolean;
 }
 
 // Pastel offset colours for an editorial feel; pages pass `accent` per strip.
@@ -32,6 +34,7 @@ const PromoStrip = ({
   reverse = false,
   accent = 0,
   decor,
+  blue = false,
 }: PromoStripProps) => {
   const pastel = pastelPalette[accent % pastelPalette.length];
 
@@ -48,7 +51,7 @@ const PromoStrip = ({
   ) : null;
 
   return (
-    <section className="py-20 md:py-28 bg-background overflow-x-clip">
+    <section className={`py-20 md:py-28 ${blue ? "bg-brand-blue" : "bg-background"} overflow-x-clip`}>
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center max-w-6xl mx-auto">
           <div className={`relative ${reverse ? "md:order-2" : ""}`}>
