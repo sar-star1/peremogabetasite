@@ -1,4 +1,3 @@
-import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import CategoryTiles from "@/components/CategoryTiles";
 import PromoStrip from "@/components/PromoStrip";
@@ -14,7 +13,6 @@ import { Decor } from "@/christmas";
 const Index = () => {
   return (
     <div className="min-h-screen">
-      <Navbar />
       <main>
         <HeroSection />
         <PhotoMarquee direction="right" speed={70} />
