@@ -14,7 +14,7 @@ const faqs = [1, 2, 3, 4, 5, 6].map((n) => ({
 
 const FAQSection = () => {
   return (
-    <section id="faq" className="py-24 md:py-32 bg-brand-blue">
+    <section id="faq" className="py-24 md:py-32 bg-background border-t border-border">
       <div className="container mx-auto px-6 max-w-3xl">
         <RiseText
           text={c("home.faq.heading")}
