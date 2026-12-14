@@ -17,23 +17,35 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
   }`;
 
-const Navbar = () => {
+/** revealOnScroll: hidden over the first screen (home page hero), slides in once you scroll past it. */
+const Navbar = ({ revealOnScroll = false }: { revealOnScroll?: boolean }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [revealed, setRevealed] = useState(!revealOnScroll);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 30);
+      if (revealOnScroll) setRevealed(window.scrollY > window.innerHeight * 0.6);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [revealOnScroll]);
+
+  useEffect(() => {
+    if (!revealed) setMobileOpen(false);
+  }, [revealed]);
 
   return (
     <nav
       aria-label="Головна навігація Peremoga Bakery"
-      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,border-color,background-color] duration-500 border-b ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,border-color,background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border-b ${
         scrolled ? "bg-brand-blue border-border py-3" : "bg-background border-transparent py-5"
-      }`}
+      } ${revealed ? "translate-y-0" : "-translate-y-full pointer-events-none"}`}
+      aria-hidden={!revealed || undefined}
+      // keeps hidden links out of the Tab order (React 18 has no typed `inert` prop)
+      {...(!revealed ? ({ inert: "" } as Record<string, string>) : {})}
     >
       <div className="container mx-auto flex items-center justify-between gap-6 px-6">
         <Link to="/" className="flex items-center shrink-0" aria-label="Peremoga Bakery — на головну">
