@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { c } from "@/content";
 import { EASE, RiseText, Stagger, staggerItem } from "@/components/motion";
+import { Decor } from "@/christmas";
 
 type Tile = {
   to: string;
@@ -46,7 +47,8 @@ const CategoryTiles = ({
 }: CategoryTilesProps) => {
   return (
     <section className={`py-20 md:py-28 bg-background ${className}`}>
-      <div className="container mx-auto px-6">
+      <div className="container relative mx-auto px-6">
+        <Decor name="treeVintage" className="hidden md:block right-6 -top-6 w-28 lg:w-36" sway={0} />
         <RiseText
           text={heading}
           className="mb-16 max-w-3xl font-display-black text-foreground text-4xl md:text-6xl lg:text-7xl uppercase leading-[0.9]"

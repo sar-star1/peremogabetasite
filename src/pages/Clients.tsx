@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
+import { Decor, HangingBauble } from "@/christmas";
 import FooterSection from "@/components/FooterSection";
 import { EASE, RiseText } from "@/components/motion";
 import MenuSection from "@/components/MenuSection";
@@ -24,6 +25,9 @@ const Clients = () => {
             style={{ backgroundImage: `url(${breadSliced})` }}
           />
           <div className="absolute inset-0 bg-background/85 backdrop-blur-[2px]" />
+          <Decor name="hollySprig" className="top-4 -left-6 w-24 md:w-36" />
+          <Decor name="pinecones" sway={0} delay={0.3} className="hidden sm:block bottom-2 -right-6 w-32 md:w-44" />
+          <HangingBauble className="right-[16%]" thread={90} size={44} delay={0.5} />
           <div className="container mx-auto px-6 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 24 }}

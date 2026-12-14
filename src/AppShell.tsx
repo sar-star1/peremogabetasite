@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { ScrollProgress } from "./components/motion.tsx";
+import { Snowfall } from "./christmas";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -31,6 +32,7 @@ const AppShell = ({ Router }: { Router: (props: { children: ReactNode }) => JSX.
           <ScrollToTop />
           <RouteHead />
           <ScrollProgress />
+          <Snowfall />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/standard-line" element={<StandardLine />} />

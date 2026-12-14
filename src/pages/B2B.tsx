@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import Navbar from "@/components/Navbar";
+import { Decor, HangingBauble } from "@/christmas";
 import FooterSection from "@/components/FooterSection";
 import { EASE, PhotoReveal, Reveal, RiseText, Stagger, staggerItem } from "@/components/motion";
 import CategoryTiles from "@/components/CategoryTiles";
@@ -129,6 +130,9 @@ const B2B = () => {
         <section className="relative py-20 md:py-32 overflow-hidden">
           <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroBakery})` }} />
           <div className="absolute inset-0 bg-background/40" />
+          <Decor name="pineBranch" turn={-120} className="top-0 -left-10 w-28 md:w-48" />
+          <HangingBauble className="right-[10%] md:right-[14%]" thread={110} size={50} delay={0.4} />
+          <HangingBauble className="hidden md:flex left-[12%]" thread={70} size={38} delay={0.8} />
           <div className="container mx-auto px-6 relative z-10">
 
             <motion.div

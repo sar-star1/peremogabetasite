@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
 
 import Navbar from "@/components/Navbar";
+import { Decor, HangingBauble } from "@/christmas";
 import { RiseText } from "@/components/motion";
 import FooterSection from "@/components/FooterSection";
 import CategoryTiles from "@/components/CategoryTiles";
@@ -143,6 +144,8 @@ const StandardLine = () => {
       <main className="pt-24 text-primary">
         {/* Hero */}
         <section className="relative overflow-hidden bg-accent-blue-soft">
+          <Decor name="larchBranch" flip turn={-8} className="top-0 -right-16 w-56 md:w-80" />
+          <HangingBauble className="hidden md:flex left-[46%]" thread={100} size={44} delay={0.5} />
           <div className="container mx-auto px-6 pt-6 pb-16 md:pt-8 md:pb-24">
 
             <div className="grid md:grid-cols-12 gap-10 items-end">

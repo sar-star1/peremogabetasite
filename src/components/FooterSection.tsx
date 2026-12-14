@@ -1,10 +1,14 @@
 import { Link } from "react-router-dom";
 import { c } from "@/content";
 import { RiseText } from "@/components/motion";
+import { Decor, HangingBauble } from "@/christmas";
 
 const FooterSection = () => {
   return (
-    <footer className="pt-16 pb-32 bg-foreground text-background">
+    <footer className="relative overflow-hidden pt-16 pb-32 bg-foreground text-background">
+      <Decor name="larchBranch" turn={8} className="-top-4 -left-16 w-64 md:w-96" />
+      <Decor name="pineBranch" turn={-150} delay={0.3} className="hidden md:block -top-10 right-4 w-40" />
+      <HangingBauble className="right-[18%]" thread={90} size={40} delay={0.2} />
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center text-center">
           {/* Closing wordmark, rising letter by letter like the one on the first screen. */}

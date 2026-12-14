@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { c } from "@/content";
 import { RiseText, Stagger, staggerItem } from "@/components/motion";
+import { Decor } from "@/christmas";
 
 const GOOGLE_REVIEWS = "https://maps.app.goo.gl/QyoiGuZsLpDQeFmB9";
 
@@ -11,7 +12,8 @@ const reviews = [1, 2, 3].map((n) => ({
 
 const ReviewsSection = () => {
   return (
-    <section className="py-24 md:py-32 bg-background border-t border-border">
+    <section className="relative overflow-x-clip py-24 md:py-32 bg-background border-t border-border">
+      <Decor name="hollyGarland" sway={0} className="inset-x-0 mx-auto top-6 md:top-10 w-48 md:w-72" />
       <div className="container mx-auto px-6">
         <RiseText
           text={c("home.reviews.heading")}

@@ -9,6 +9,7 @@ import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
 import FooterSection from "@/components/FooterSection";
 import { c, Paragraphs } from "@/content";
+import { Decor } from "@/christmas";
 
 const Index = () => {
   return (
@@ -23,6 +24,7 @@ const Index = () => {
         <PromoStrip
           imageAlt="Команда пекарні Перемога — серце ремісничої випічки в Києві"
           accent={0}
+          decor={<Decor name="hollySprig" className="-top-10 -right-6 w-28 md:w-36" />}
           title={c("home.promo1.title")}
           image={c("home.promo1.image")}
           description={<Paragraphs k="home.promo1.text" />}
@@ -33,6 +35,7 @@ const Index = () => {
         <PromoStrip
           reverse
           accent={1}
+          decor={<Decor name="pinecones" sway={0} className="-bottom-10 -left-8 w-32 md:w-40" />}
           title={c("home.promo2.title")}
           image={c("home.promo2.image")}
           imageAlt="Авторські торти, еклери та десерти пекарні Перемога"
@@ -44,6 +47,7 @@ const Index = () => {
         <PromoStrip
           imageAlt="Поставки авторської випічки для кав'ярень та ресторанів Києва, Ірпеня, Бучі"
           accent={2}
+          decor={<Decor name="pineBranch" turn={60} className="-top-12 -left-10 w-24 md:w-32" />}
           title={c("home.promo3.title")}
           image={c("home.promo3.image")}
           description={<Paragraphs k="home.promo3.text" />}
@@ -54,6 +58,7 @@ const Index = () => {
         <PromoStrip
           reverse
           accent={3}
+          decor={<Decor name="treeEngraved" sway={0} className="-bottom-6 -right-8 w-24 md:w-32" />}
           title={c("home.promo4.title")}
           image={c("home.promo4.image")}
           imageAlt="Стандартизована лінійка випічки пекарні Перемога"

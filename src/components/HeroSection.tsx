@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { Link } from "react-router-dom";
 import { c } from "@/content";
 import { EASE, RiseText } from "@/components/motion";
+import { Decor, HangingBauble } from "@/christmas";
 
 // Editorial hero: full-bleed photo, huge wordmark, floating link bar below.
 // The wordmark rises letter by letter while the photo settles from a slight
@@ -40,6 +41,13 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-hero-scrim" aria-hidden="true" />
       {/* Bottom fade into the next section. */}
       <div className="absolute inset-x-0 bottom-0 h-40 bg-hero-overlay" aria-hidden="true" />
+
+      {/* Christmas edition */}
+      <Decor name="pineBranch" turn={-120} className="top-16 -left-10 w-32 md:top-14 md:-left-6 md:w-56" />
+      <Decor name="larchBranch" flip turn={-12} delay={0.3} className="hidden sm:block top-24 -right-16 w-72 md:w-96" />
+      <HangingBauble className="left-[22%] md:left-[9%]" thread={170} size={44} delay={0.4} />
+      <HangingBauble className="right-[7%] md:right-[5%]" thread={240} size={58} delay={0.7} />
+      <HangingBauble className="hidden md:flex right-[13%]" thread={130} size={38} delay={1} />
 
       <div className="container relative mx-auto w-full px-6">
         <motion.div

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { c } from "@/content";
 import { GEO } from "@/seo/site";
 import { EASE, RiseText, Stagger, staggerItem } from "@/components/motion";
+import { Decor } from "@/christmas";
 
 const schedule = [
   { day: c("contact.days1"), hours: c("contact.hours1") },
@@ -31,7 +32,8 @@ const mapSrc = `https://www.google.com/maps?q=${GEO.latitude},${GEO.longitude}&z
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="py-24 md:py-32 bg-background border-t border-border scroll-mt-20">
+    <section id="contact" className="relative overflow-hidden py-24 md:py-32 bg-background border-t border-border scroll-mt-20">
+      <Decor name="pinecones" sway={0} className="hidden lg:block left-6 xl:left-16 top-16 w-40" />
       <div className="container mx-auto px-6">
         <RiseText
           text={c("contact.heading")}
