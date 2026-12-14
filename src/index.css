@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    /* Editorial gallery palette — off-white + near-black */
-    --background: 0 0% 100%;
+    /* Editorial palette — the logo's blue (#A3B8CB) + near-black */
+    --background: 209 26% 72%;
     --foreground: 0 0% 4%;
 
-    --card: 0 0% 100%;
+    --card: 209 26% 72%;
     --card-foreground: 0 0% 4%;
 
-    --popover: 0 0% 100%;
+    --popover: 209 26% 72%;
     --popover-foreground: 0 0% 4%;
 
     --primary: 0 0% 4%;
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: 209 26% 72%;
 
-    --secondary: 0 0% 96%;
+    --secondary: 209 26% 78%;
     --secondary-foreground: 0 0% 4%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 209 26% 78%;
+    --muted-foreground: 209 30% 22%;
 
     --accent: 210 40% 90%;
     --accent-foreground: 0 0% 4%;
@@ -29,19 +29,19 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
+    --border: 209 20% 58%;
+    --input: 209 20% 58%;
     --ring: 0 0% 4%;
 
     --radius: 0rem;
 
-    --sidebar-background: 0 0% 100%;
+    --sidebar-background: 209 26% 72%;
     --sidebar-foreground: 0 0% 4%;
     --sidebar-primary: 0 0% 4%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 96%;
+    --sidebar-primary-foreground: 209 26% 72%;
+    --sidebar-accent: 209 26% 78%;
     --sidebar-accent-foreground: 0 0% 4%;
-    --sidebar-border: 0 0% 90%;
+    --sidebar-border: 209 20% 58%;
     --sidebar-ring: 0 0% 4%;
 
     /* Pastel accent blocks (Dominique Ansel style decorative offsets) */
@@ -56,12 +56,12 @@
 
     /* Legacy token aliases — remapped to monochrome so existing components still work */
     --warm-gold: 0 0% 4%;
-    --warm-cream: 0 0% 98%;
+    --warm-cream: 209 26% 76%;
     --wheat: 0 0% 4%;
     --steel-blue: 205 55% 90%;
     --charcoal: 0 0% 4%;
-    --ivory: 0 0% 100%;
-    --linen: 0 0% 98%;
+    --ivory: 209 26% 72%;
+    --linen: 209 26% 76%;
   }
 
   .dark {
@@ -139,7 +139,7 @@
   }
 
   .bg-linen-gradient {
-    background-color: hsl(0 0% 98%);
+    background-color: hsl(var(--linen));
   }
 
   .font-display-black {
