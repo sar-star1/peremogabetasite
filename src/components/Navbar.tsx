@@ -31,8 +31,8 @@ const Navbar = () => {
   return (
     <nav
       aria-label="Головна навігація Peremoga Bakery"
-      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,border-color] duration-500 bg-brand-blue border-b ${
-        scrolled ? "border-border py-3" : "border-transparent py-5"
+      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,border-color,background-color] duration-500 border-b ${
+        scrolled ? "bg-brand-blue border-border py-3" : "bg-background border-transparent py-5"
       }`}
     >
       <div className="container mx-auto flex items-center justify-between gap-6 px-6">
